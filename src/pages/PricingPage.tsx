@@ -219,7 +219,7 @@ export function PricingPage() {
               <BrandMark withName inverted />
             </div>
             <p className="text-sm text-gray-400 mb-4">
-              © 2026 Venddi. Um produto Mature Code. Todos os direitos reservados.
+              © 2026 Venddi. Um produto Nature Code. Todos os direitos reservados.
             </p>
             <div className="flex items-center justify-center gap-6 text-sm text-gray-400">
               <Link to="/" className="hover:text-white">Início</Link>

@@ -1,7 +1,7 @@
 # BLUM ERP — Sprint 00: Análise de Reutilização
 
 **Produto:** Blum ERP  
-**Empresa:** Mature Code  
+**Empresa:** Nature Code  
 **Público-alvo:** Pequenas lojas físicas  
 **Data:** 2026-10-19  
 **Status:** Diagnóstico inicial (Jinlong indisponível)
