@@ -47,7 +47,7 @@ export default function Page() {
           <div data-reveal>
             <LeadForm intent="demonstracao" id="form-contato" />
             <p className="mt-4 text-center text-sm text-gray-500">
-              Prefere testar sozinho? <a href="/#teste" className={btn({ variant: 'ghost', size: 'sm', className: 'text-brand-700' })}>Pedir teste grátis de 7 dias</a>
+              Prefere testar sozinho? <a href="/#teste" className={btn({ variant: 'ghost', size: 'sm', className: 'text-brand-700' })}>Pedir teste grátis de 15 dias</a>
             </p>
           </div>
         </div>

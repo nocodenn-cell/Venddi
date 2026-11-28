@@ -99,7 +99,7 @@ export const confianca = [
 export const planos = [['Básico', 79], ['Profissional', 149], ['Premium', 249]] as const
 
 export const faq = [
-  ['Preciso de cartão para testar?', 'Não. Você preenche o formulário e nossa equipe libera o teste grátis por 7 dias.'],
+  ['Preciso de cartão para testar?', 'Não. Você preenche o formulário e nossa equipe libera o teste grátis por 15 dias.'],
   ['Funciona no computador que já tenho?', 'Sim, o Venddi roda no navegador.'],
   ['Funciona com leitor de código de barras?', 'Sim, o PDV aceita leitor de código de barras.'],
   ['Atendem fora de Camaragibe e Recife?', 'Sim. Começamos em Pernambuco e atendemos lojas de todo o Brasil.'],

@@ -142,8 +142,8 @@ export function SignUpPage() {
 
         <p className="text-center text-xs text-gray-500">
           Ao criar sua conta, você concorda com nossos{' '}
-          <a href="#" className="underline hover:text-gray-700">Termos de Uso</a> e{' '}
-          <a href="#" className="underline hover:text-gray-700">Política de Privacidade</a>.
+          <a href="/termos/" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-700">Termos de Uso</a> e{' '}
+          <a href="/privacidade/" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-700">Política de Privacidade</a>.
         </p>
       </form>
     </AuthShell>

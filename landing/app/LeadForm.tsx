@@ -8,7 +8,7 @@ type Errors = Partial<Record<'nome' | 'whatsapp' | 'loja' | 'cidade' | 'segmento
 export type LeadIntent = 'teste' | 'demonstracao'
 
 const COPY: Record<LeadIntent, { title: string; button: string; sub: string }> = {
-  teste: { title: 'Teste grátis por 7 dias', button: 'Quero testar grátis', sub: 'Nossa equipe chama você no WhatsApp para liberar o teste.' },
+  teste: { title: 'Teste grátis por 15 dias', button: 'Quero testar grátis', sub: 'Nossa equipe chama você no WhatsApp para liberar o teste.' },
   demonstracao: {
     title: 'Agende uma demonstração',
     button: 'Quero uma demonstração',
@@ -90,7 +90,7 @@ export default function LeadForm({ intent = 'teste', defaultSegment, id = 'teste
       </div>
       <button type="submit" disabled={sending}>{sending ? 'Enviando…' : copy.button}</button>
       {msg && <p role="alert" className="err">{msg}</p>}
-      <p className="muted"><small>Usamos seus dados só para falar com você sobre o Venddi. Podemos usar cookies de medição (Google/Meta) para melhorar nossos anúncios.</small></p>
+      <p className="muted"><small>Usamos seus dados só para falar com você sobre o Venddi. Podemos usar cookies de medição (Google/Meta) para melhorar nossos anúncios. Veja a <a href="/privacidade/" style={{ textDecoration: 'underline' }}>Política de Privacidade</a>.</small></p>
     </form>
   )
 }

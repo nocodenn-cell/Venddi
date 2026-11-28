@@ -4,7 +4,7 @@ import './globals.css'
 import Tracking from './Tracking'
 
 const title = 'Venddi · Sistema PDV e frente de caixa para loja em Camaragibe, Recife e PE'
-const description = 'PDV e gestão para mercadinhos e lojas: frente de caixa com leitor de código de barras, fechamento de caixa conferido, estoque, vendas e financeiro. Teste grátis por 7 dias.'
+const description = 'PDV e gestão para mercadinhos e lojas: frente de caixa com leitor de código de barras, fechamento de caixa conferido, estoque, vendas e financeiro. Teste grátis por 15 dias.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

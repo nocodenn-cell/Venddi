@@ -223,8 +223,8 @@ export function PricingPage() {
             </p>
             <div className="flex items-center justify-center gap-6 text-sm text-gray-400">
               <Link to="/" className="hover:text-white">Início</Link>
-              <a href="#" className="hover:text-white">Termos</a>
-              <a href="#" className="hover:text-white">Privacidade</a>
+              <a href="/termos/" className="hover:text-white">Termos</a>
+              <a href="/privacidade/" className="hover:text-white">Privacidade</a>
             </div>
           </div>
         </div>

@@ -82,7 +82,7 @@ export default function Page() {
           <div>
             <h2 id="planos-super-title" className="text-2xl font-bold tracking-tight text-gray-900">Planos de R$ 79 a R$ 249/mês</h2>
             <ul className="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm text-gray-600">
-              {['Teste grátis por 7 dias', 'Sem cartão de crédito'].map((t) => (
+              {['Teste grátis por 15 dias', 'Sem cartão de crédito'].map((t) => (
                 <li key={t} className="flex items-center gap-2"><Check className="h-4 w-4 text-brand-600" aria-hidden="true" />{t}</li>
               ))}
             </ul>

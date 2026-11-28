@@ -18,6 +18,8 @@ export default function SiteFooter() {
           <a href="/precos" className={link}>Detalhes dos planos</a>
           <a href="/contato/" className={link}>Contato</a>
           <a href="/login" className={link}>Entrar no sistema</a>
+          <a href="/termos/" className={link}>Termos de Uso</a>
+          <a href="/privacidade/" className={link}>Política de Privacidade</a>
         </nav>
       </div>
       <div className="border-t border-gray-100">

@@ -21,6 +21,14 @@
       "dest": "https://landing-jinlong.vercel.app/contato/"
     },
     {
+      "src": "/termos/?",
+      "dest": "https://landing-jinlong.vercel.app/termos/"
+    },
+    {
+      "src": "/privacidade/?",
+      "dest": "https://landing-jinlong.vercel.app/privacidade/"
+    },
+    {
       "src": "/_next/(.*)",
       "dest": "https://landing-jinlong.vercel.app/_next/$1"
     },

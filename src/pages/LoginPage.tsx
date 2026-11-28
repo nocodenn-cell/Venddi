@@ -62,9 +62,9 @@ export function LoginPage() {
             <input type="checkbox" className="h-4 w-4 rounded border-gray-300 accent-brand-600" />
             Lembrar de mim
           </label>
-          <a href="#" className="text-sm font-medium text-brand-700 hover:underline">
+          <Link to="/esqueci-senha" className="text-sm font-medium text-brand-700 hover:underline">
             Esqueci a senha
-          </a>
+          </Link>
         </div>
 
         <Button type="submit" size="lg" className="w-full" isLoading={isLoading}>

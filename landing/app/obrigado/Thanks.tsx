@@ -17,7 +17,7 @@ export default function Thanks() {
   }, [])
 
   const demo = d.i === 'demonstracao'
-  const pedido = demo ? 'uma demonstração do Venddi' : 'o teste grátis de 7 dias do Venddi'
+  const pedido = demo ? 'uma demonstração do Venddi' : 'o teste grátis de 15 dias do Venddi'
   const msg = d.n
     ? `Olá! Sou ${d.n}${d.l ? `, da loja ${d.l}` : ''}. Acabei de pedir ${pedido}${d.p ? ` (protocolo ${d.p})` : ''}.`
     : WA_MESSAGES.contato
@@ -27,7 +27,7 @@ export default function Thanks() {
     <section className="card">
       <h1>Recebemos seu pedido!</h1>
       {d.p && <p>Protocolo: <strong>{d.p}</strong></p>}
-      <p>{demo ? 'Vamos chamar você no WhatsApp para combinar a demonstração.' : 'Vamos chamar você no WhatsApp para liberar o teste grátis por 7 dias.'}</p>
+      <p>{demo ? 'Vamos chamar você no WhatsApp para combinar a demonstração.' : 'Vamos chamar você no WhatsApp para liberar o teste grátis por 15 dias.'}</p>
       {href ? <a className="btn" href={href} target="_blank" rel="noopener noreferrer">Falar agora no WhatsApp</a> : null}
       <p>Enquanto isso, <a href="/demonstracao">experimente a demonstração</a> ou <a href="/">volte ao site</a>.</p>
     </section>

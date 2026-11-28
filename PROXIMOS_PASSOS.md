@@ -10,12 +10,12 @@
 
 ## P1 — Falta para lançar (MVP)
 
+- "Esqueci a senha": incluir `https://venddipdv.com/redefinir-senha` nas Redirect URLs do Supabase Auth; sem isso o e-mail de redefinição não volta para o app (depende também do SMTP).
+- Termos de Uso e Política de Privacidade estão publicados como versão preliminar: completar com CNPJ, endereço e e-mail do encarregado de dados (LGPD) e passar pela revisão jurídica.
 - Publicar a landing (projeto Vercel `landing-jinlong`) e o app juntos: as rotas `/mercadinhos/`, `/supermercados/` e `/contato/` já estão no `vercel.json` do app, apontando para a landing.
 - Testar um envio real do formulário depois de publicado (o lead deve aparecer no hub com o segmento escolhido).
 - Conferir na Vercel da landing as variáveis `NEXT_PUBLIC_LEADS_SUPABASE_URL` e `NEXT_PUBLIC_LEADS_SUPABASE_ANON_KEY`: sem elas o formulário mostra "Cadastro indisponível".
 - Publicar a demo: confirmar que o projeto Vercel do app roda `npm run build` (gera `dist/demonstracao` e verifica o isolamento) e que a rota `/demonstracao` chega a ele.
-- Trial divergente: landing fala em 7 dias (liberado pela equipe); cadastro e `/precos` falam em 15 dias.
-- Links sem destino: "Esqueci a senha", Termos de Uso e Política de Privacidade (`href="#"`).
 - Barra superior do app: campo "Pesquisar" e sino de notificações ainda não fazem nada.
 - SMTP próprio com domínio validado e teste real de entrega (caixa de entrada, não spam).
 - Backup e restauração testados; projeto de produção no plano Pro (o projeto atual está no plano Free).
@@ -43,6 +43,7 @@
 
 ## Feito
 
+- 2026-11-28 — Teste grátis unificado em 15 dias (o que o banco aplica); "Esqueci a senha" com pedido de link e página de nova senha; páginas de Termos de Uso e Política de Privacidade ligadas no cadastro, no site e em /precos.
 - 2026-11-28 — Site comercial (Sprint 3): navegação Início/Funcionalidades/Demonstração/Mercadinhos/Supermercados/Planos/Contato/Entrar, páginas por segmento (com o que ainda não existe), contato, WhatsApp fixo por página, formulário com tipo de loja e anti-spam, `/precos` em R$ 79/149/249 sem promessas inexistentes.
 - 2026-11-28 — Leads conferidos no hub comercial: `commercial_leads` já tem cidade, segmento e UTM, e o público só pode inserir (status "novo"), sem ler. O formulário atual é compatível.
 - 2026-11-28 — Demonstração Sprint 2: PDV responsivo (celular e tablet com barra fixa de total e finalizar, no app e na demo) e roteiro guiado de 5 passos na demo.
@@ -52,4 +53,3 @@
 - 2026-11-05 — Merge com `main` resolvido (`cancel_sale_with_reversal` com 2 argumentos) e migrations 022–028 aplicadas no Supabase.
 - 2026-10-21 — Migration 021 aplicada no Supabase e Edge Function `invite-employee` publicada (versão 4).
 - 2026-10-21 — Sprint do caixa: fechamento por caixa/período e cancelamento de venda com auditoria (PR #8).
-- 2026-10-21 — Convites de funcionários: reenvio, cancelamento, status e bloqueio de escalada (PR #7).

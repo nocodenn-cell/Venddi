@@ -71,7 +71,7 @@ export default function Home() {
                     Experimentar agora, sem cadastro
                     <ArrowRight className="arrow h-4 w-4" aria-hidden="true" />
                   </a>
-                  <a href="#teste" className={btn({ variant: 'outline', size: 'lg' })}>Pedir teste grátis de 7 dias</a>
+                  <a href="#teste" className={btn({ variant: 'outline', size: 'lg' })}>Pedir teste grátis de 15 dias</a>
                 </div>
                 <ul data-hero="3" className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-gray-600">
                   {['Sem cartão de crédito', 'Roda no navegador', 'Leitor de código de barras'].map((t) => (
@@ -261,7 +261,7 @@ export default function Home() {
           {/* ---------------- Planos ---------------- */}
           <section id="planos" aria-labelledby="planos-title" className="py-20 sm:py-24">
             <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-              <SectionHeading id="planos-title" eyebrow="Planos" title="Escolha depois de testar" text="Comece pelo teste grátis de 7 dias. Sem cartão de crédito." />
+              <SectionHeading id="planos-title" eyebrow="Planos" title="Escolha depois de testar" text="Comece pelo teste grátis de 15 dias. Sem cartão de crédito." />
               <div className="mt-14 grid gap-5 md:grid-cols-3">
                 {planos.map(([n, p], i) => {
                   const featured = i === 1
@@ -277,7 +277,7 @@ export default function Home() {
                         <small className={`text-base font-medium ${featured ? 'text-white/60' : 'text-gray-500'}`}>/mês</small>
                       </p>
                       <a href="#teste" className={btn({ variant: featured ? 'primary' : 'outline', size: 'lg', className: 'mt-8 w-full' })}>
-                        Teste grátis por 7 dias
+                        Teste grátis por 15 dias
                       </a>
                     </article>
                   )
@@ -322,7 +322,7 @@ export default function Home() {
                   {[
                     ['Você preenche o formulário', 'Leva menos de um minuto.'],
                     ['Nossa equipe chama no WhatsApp', 'Para entender a sua loja e tirar dúvidas.'],
-                    ['Liberamos 7 dias de teste', 'Com acesso ao PDV, estoque, vendas e financeiro.'],
+                    ['Liberamos 15 dias de teste', 'Com acesso ao PDV, estoque, vendas e financeiro.'],
                   ].map(([t, d], i) => (
                     <li key={t} className="flex gap-4">
                       <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-50 text-sm font-bold text-brand-800 ring-1 ring-brand-200">{i + 1}</span>
@@ -345,7 +345,7 @@ export default function Home() {
             <div data-reveal className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-brand-700 px-6 py-14 text-center sm:px-12 sm:py-16">
               <ScanBarcode aria-hidden="true" className="pointer-events-none absolute -right-6 -top-6 h-40 w-40 text-white/[0.06]" />
               <h2 id="cta-title" className="text-3xl font-bold tracking-tight text-white sm:text-4xl">Pronto para organizar o caixa?</h2>
-              <p className="mx-auto mt-4 max-w-xl text-lg text-white/80">Teste grátis por 7 dias. Sem cartão. Cancele quando quiser.</p>
+              <p className="mx-auto mt-4 max-w-xl text-lg text-white/80">Teste grátis por 15 dias. Sem cartão. Cancele quando quiser.</p>
               <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
                 <a href="#teste" className={btn({ variant: 'secondary', size: 'lg' })}>
                   Pedir meu teste grátis

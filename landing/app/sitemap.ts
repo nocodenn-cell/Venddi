@@ -7,5 +7,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/mercadinhos/`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE_URL}/supermercados/`, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${SITE_URL}/contato/`, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${SITE_URL}/termos/`, changeFrequency: 'yearly', priority: 0.2 },
+    { url: `${SITE_URL}/privacidade/`, changeFrequency: 'yearly', priority: 0.2 },
   ]
 }
