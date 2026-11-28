@@ -165,8 +165,15 @@ export async function payFinancialAccount(params: {
 
   // Real Supabase implementation
   try {
-    const account = mockFinancialAccounts.find((a) => a.id === accountId)
-    if (!account) throw new Error('Conta não encontrada')
+    // Busca a conta no banco (antes procurava na lista de teste em memória e sempre falhava).
+    // A RLS limita a busca às contas da empresa do usuário.
+    const { data: account, error: fetchError } = await supabase
+      .from('financial_accounts')
+      .select('amount, notes')
+      .eq('id', accountId)
+      .single()
+
+    if (fetchError || !account) throw new Error('Conta não encontrada')
 
     const newStatus = paidAmount >= account.amount ? 'paid' : 'pending'
 
