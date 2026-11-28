@@ -33,14 +33,14 @@ export const createFinancialAccount: typeof Real.createFinancialAccount = async 
   return { ...recordAccount(params) }
 }
 
-/** Pago quando o valor pago cobre o total; senão continua pendente (mesma regra do app). */
+/** Soma este pagamento ao já pago; fica paga quando o acumulado cobre o total (mesma regra do app). */
 export const payFinancialAccount: typeof Real.payFinancialAccount = async ({ accountId, paidAmount, paidAt, notes }) => {
   await latency()
   const a = db().financialAccounts.find((x) => x.id === accountId)
   if (!a) throw new Error('Erro ao pagar conta')
-  a.paidAmount = paidAmount
+  a.paidAmount = Math.round((a.paidAmount + paidAmount) * 100) / 100
   a.paidAt = paidAt
-  a.status = paidAmount >= a.amount ? 'paid' : 'pending'
+  a.status = a.paidAmount >= a.amount ? 'paid' : 'pending'
   a.notes = notes || a.notes
   a.updatedAt = nowIso()
   return { ...a }

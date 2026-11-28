@@ -175,10 +175,11 @@ describe('Demonstração — fluxo de venda simulada', () => {
     expect(newBalance).toBe(p.stockQuantity)
   })
 
-  it('pagamento de conta: pago só quando cobre o total', async () => {
+  it('pagamento de conta: parciais se somam e a conta fica paga ao cobrir o total', async () => {
     const acc = db().financialAccounts.find((a) => a.status === 'pending')!
-    expect((await demoFinancial.payFinancialAccount({ accountId: acc.id, paidAmount: acc.amount / 2, paidAt: new Date().toISOString() })).status).toBe('pending')
-    expect((await demoFinancial.payFinancialAccount({ accountId: acc.id, paidAmount: acc.amount, paidAt: new Date().toISOString() })).status).toBe('paid')
+    const half = Math.round((acc.amount / 2) * 100) / 100
+    expect((await demoFinancial.payFinancialAccount({ accountId: acc.id, paidAmount: half, paidAt: new Date().toISOString() })).status).toBe('pending')
+    expect((await demoFinancial.payFinancialAccount({ accountId: acc.id, paidAmount: acc.amount - half, paidAt: new Date().toISOString() })).status).toBe('paid')
   })
 
   it('não emite documento fiscal', async () => {

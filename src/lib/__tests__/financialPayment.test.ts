@@ -73,6 +73,13 @@ describe('payFinancialAccount com banco (regressão: buscava a conta na lista de
     expect(db.updates[0].notes).toBe('nota original')
   })
 
+  it('pagamentos parciais se somam: 400 + 600 quitam uma conta de 1.000', async () => {
+    await payFinancialAccount({ accountId: 'conta-1', paidAmount: 400, paidAt: '2026-11-28T12:00:00Z' })
+    const result = await payFinancialAccount({ accountId: 'conta-1', paidAmount: 600, paidAt: '2026-11-29T12:00:00Z' })
+    expect(result.paidAmount).toBe(1000)
+    expect(result.status).toBe('paid')
+  })
+
   it('conta inexistente (ou de outra empresa, barrada pela RLS) dá erro e não grava', async () => {
     await expect(payFinancialAccount({ accountId: 'nao-existe', paidAmount: 10, paidAt: '2026-11-28T12:00:00Z' })).rejects.toThrow('Erro ao pagar conta')
     expect(db.updates).toHaveLength(0)

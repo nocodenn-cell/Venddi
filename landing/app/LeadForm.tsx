@@ -1,5 +1,5 @@
 'use client'
-import { useRef, useState } from 'react'
+import { useState } from 'react'
 import { trackLead } from '@/lib/track'
 import { insertLead, leadSchema, readUtm, SEGMENTOS, THANKS_KEY, type Segmento } from '@/lib/lead'
 
@@ -20,7 +20,6 @@ export default function LeadForm({ intent = 'teste', defaultSegment, id = 'teste
   const [errors, setErrors] = useState<Errors>({})
   const [msg, setMsg] = useState<string | null>(null)
   const [sending, setSending] = useState(false)
-  const startedAt = useRef(Date.now())
   const copy = COPY[intent]
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -29,12 +28,13 @@ export default function LeadForm({ intent = 'teste', defaultSegment, id = 'teste
     setMsg(null)
     const form = new FormData(e.currentTarget)
 
-    // Anti-spam sem custo: campo invisível preenchido ou envio instantâneo = robô. Não grava nada.
-    if (String(form.get('site') ?? '') !== '' || Date.now() - startedAt.current < 2500) {
+    // Anti-spam sem custo: só o campo-armadilha (invisível e fora do teclado). Sem filtro por tempo,
+    // para não descartar pessoas reais que usam o preenchimento automático do navegador.
+    if (String(form.get('ref_extra') ?? '') !== '') {
       window.location.assign('/obrigado/')
       return
     }
-    form.delete('site')
+    form.delete('ref_extra')
 
     const parsed = leadSchema.safeParse(Object.fromEntries(form))
     if (!parsed.success) {
@@ -86,7 +86,7 @@ export default function LeadForm({ intent = 'teste', defaultSegment, id = 'teste
       </label>
       {/* Campo-armadilha para robôs: invisível e fora da navegação por teclado. */}
       <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>
-        <label>Site<input name="site" tabIndex={-1} autoComplete="off" defaultValue="" /></label>
+        <label>Não preencha<input name="ref_extra" tabIndex={-1} autoComplete="off" defaultValue="" /></label>
       </div>
       <button type="submit" disabled={sending}>{sending ? 'Enviando…' : copy.button}</button>
       {msg && <p role="alert" className="err">{msg}</p>}
