@@ -1,9 +1,232 @@
 @import "tailwindcss";
-.card{background:#fff;border:1px solid #e5e7eb;border-radius:16px;padding:24px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
-.card h2{font-size:1.5rem;font-weight:700;color:#111827;margin-bottom:8px}
-form label{display:block;margin:12px 0;font-weight:500;color:#374151}
-form input,form select{display:block;width:100%;padding:10px 12px;margin-top:4px;border:1px solid #d1d5db;border-radius:8px;font:inherit}
-form input:focus,form select:focus{outline:2px solid #0EA572;border-color:#0EA572}
-form button{width:100%;height:48px;margin-top:8px;background:#0EA572;color:#fff;border-radius:8px;font-weight:600;cursor:pointer}
-form button:hover{background:#087A54}form button:disabled{opacity:.6}
-small[role=alert],.err{color:#b91c1c}.muted{color:#6b7280;margin-top:8px}
+@import "@fontsource-variable/plus-jakarta-sans";
+
+/* Mesmos tokens do app (src/index.css): verde Venddi com contraste AA a partir de brand-600. */
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --color-brand-50: #eefbf5;
+  --color-brand-100: #d3f5e5;
+  --color-brand-200: #a8ebcc;
+  --color-brand-300: #6fd9ac;
+  --color-brand-400: #2fbf87;
+  --color-brand-500: #0ea572;
+  --color-brand-600: #0a845b;
+  --color-brand-700: #087050;
+  --color-brand-800: #075a41;
+  --color-brand-900: #064a36;
+  --color-brand-950: #03291e;
+
+  --color-gray-50: #f7f8f8;
+  --color-gray-100: #eff1f1;
+  --color-gray-200: #e2e5e6;
+  --color-gray-300: #cbd0d2;
+  --color-gray-400: #9aa2a6;
+  --color-gray-500: #646d72;
+  --color-gray-600: #4b5459;
+  --color-gray-700: #373f43;
+  --color-gray-800: #232a2d;
+  --color-gray-900: #141a1d;
+  --color-gray-950: #0b1012;
+
+  --shadow-sm: 0 1px 2px 0 rgb(20 26 29 / 0.05);
+  --shadow-md: 0 2px 4px -1px rgb(20 26 29 / 0.06), 0 6px 16px -4px rgb(20 26 29 / 0.08);
+  --shadow-lg: 0 4px 8px -2px rgb(20 26 29 / 0.06), 0 16px 32px -8px rgb(20 26 29 / 0.12);
+  --shadow-xl: 0 8px 16px -4px rgb(20 26 29 / 0.08), 0 28px 56px -12px rgb(20 26 29 / 0.18);
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-gray-900);
+    background: #fff;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3 {
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :where(a, button, summary, [role="tab"]):focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+  ::selection {
+    background: var(--color-brand-100);
+    color: var(--color-brand-900);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
+
+@layer components {
+  /* Botões: feedback de pressão 160ms ease-out; hover só em ponteiro fino */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 0.625rem;
+    font-weight: 600;
+    white-space: nowrap;
+    user-select: none;
+    transition-property: transform, background-color, color, border-color, box-shadow;
+    transition-duration: 160ms;
+    transition-timing-function: var(--ease-out);
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn svg { transition: transform 200ms var(--ease-out); }
+  @media (hover: hover) and (pointer: fine) {
+    .btn:hover svg.arrow { transform: translateX(2px); }
+  }
+
+  /* Card com elevação discreta no hover (ponteiro fino) */
+  /* Usa a propriedade independente `translate` para não disputar o `transform` do GSAP. */
+  .lift {
+    transition-property: translate, box-shadow, border-color;
+    transition-duration: 220ms;
+    transition-timing-function: var(--ease-out);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .lift:hover {
+      translate: 0 -2px;
+      box-shadow: var(--shadow-lg);
+    }
+  }
+
+  /* "Um dia de loja": etapas ainda não alcançadas na rolagem ficam neutras */
+  .flow-armed [data-flow-step]:not(.is-active) .flow-dot {
+    background-color: var(--color-gray-200);
+    color: var(--color-gray-700);
+  }
+
+  /* Cabeçalho: ganha borda/sombra depois de rolar (classe aplicada via ScrollTrigger) */
+  .site-header {
+    transition: box-shadow 200ms var(--ease-out), border-color 200ms var(--ease-out), background-color 200ms var(--ease-out);
+  }
+  .site-header.is-scrolled {
+    border-color: var(--color-gray-200);
+    box-shadow: 0 1px 0 rgb(20 26 29 / 0.02), 0 8px 24px -16px rgb(20 26 29 / 0.25);
+  }
+
+  /* FAQ: rotação do ícone ao abrir */
+  details > summary { list-style: none; }
+  details > summary::-webkit-details-marker { display: none; }
+  details[open] .faq-icon { transform: rotate(45deg); }
+  .faq-icon { transition: transform 200ms var(--ease-out); }
+
+  /* ---------- Formulário de lead (LeadForm) ---------- */
+  .card {
+    background: #fff;
+    border: 1px solid var(--color-gray-200);
+    border-radius: 1.25rem;
+    padding: 1.75rem;
+    box-shadow: var(--shadow-lg);
+  }
+  @media (min-width: 640px) { .card { padding: 2rem; } }
+  .card h1, .card h2 {
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: var(--color-gray-900);
+    margin-bottom: 0.25rem;
+  }
+  form label {
+    display: block;
+    margin: 0.9rem 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-gray-800);
+  }
+  form input, form select {
+    display: block;
+    width: 100%;
+    height: 2.875rem;
+    padding: 0 0.875rem;
+    margin-top: 0.375rem;
+    border: 1px solid var(--color-gray-300);
+    border-radius: 0.625rem;
+    background: #fff;
+    font: inherit;
+    font-weight: 500;
+    color: var(--color-gray-900);
+    box-shadow: var(--shadow-sm);
+    transition: border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out);
+  }
+  form input::placeholder { color: var(--color-gray-500); font-weight: 400; }
+  form input:hover, form select:hover { border-color: var(--color-gray-400); }
+  form input:focus, form select:focus {
+    outline: none;
+    border-color: var(--color-brand-600);
+    box-shadow: 0 0 0 4px rgb(10 132 91 / 0.15);
+  }
+  form input[aria-invalid="true"], form select[aria-invalid="true"] { border-color: #dc2626; }
+  form button[type="submit"] {
+    width: 100%;
+    height: 3rem;
+    margin-top: 0.75rem;
+    border-radius: 0.625rem;
+    background: var(--color-brand-600);
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+  }
+  form button[type="submit"]:hover { background: var(--color-brand-700); }
+  form button[type="submit"]:active { transform: scale(0.98); }
+  form button[type="submit"]:disabled { opacity: 0.6; cursor: progress; }
+  small[role="alert"], .err { display: block; margin-top: 0.375rem; color: #b91c1c; font-weight: 500; }
+  .muted { color: var(--color-gray-500); margin-top: 0.75rem; line-height: 1.5; }
+
+  /* Página /obrigado */
+  .card .btn-wa, .card a.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 3rem;
+    padding: 0 1.5rem;
+    margin: 1rem 0;
+    border-radius: 0.625rem;
+    background: var(--color-brand-600);
+    color: #fff;
+    font-weight: 700;
+  }
+  .card p { color: var(--color-gray-700); margin-top: 0.5rem; }
+  .card p a:not(.btn) { color: var(--color-brand-700); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+}
+
+/* ---------- Motion (GSAP) ----------
+   O estado inicial escondido só existe com .motion-ok (adicionada antes da pintura
+   por um script inline e somente sem prefers-reduced-motion). Sem JS, ou com
+   reduced-motion, tudo aparece normalmente. A animação de fallback garante que
+   nada fique invisível se o bundle não carregar. */
+.motion-ok:not(.motion-ready) [data-hero],
+.motion-ok:not(.motion-ready) [data-reveal] {
+  opacity: 0;
+  animation: venddi-reveal-fallback 0s linear 2.5s forwards;
+}
+/* Quando o GSAP assume (.motion-ready), os estados iniciais passam a ser inline. */
+@keyframes venddi-reveal-fallback {
+  to { opacity: 1; transform: none; }
+}
+
+/* Botão fixo de WhatsApp: entra uma vez, sem loop. `backwards` não segura o transform depois (o :active continua funcionando). */
+.wa-fab { animation: venddi-wa-in 420ms var(--ease-out) 700ms backwards; }
+@keyframes venddi-wa-in { from { opacity: 0; transform: translateY(12px) scale(0.96); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .wa-fab { animation: none; }
+  .btn:active { transform: none; }
+  .lift:hover { translate: none; }
+}

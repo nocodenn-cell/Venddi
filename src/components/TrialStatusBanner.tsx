@@ -267,7 +267,7 @@ export function TrialStatusCard() {
             {(status === 'trial' || status === 'expired') && (
               <a
                 href="/precos"
-                className="block w-full text-center px-4 py-2 rounded-lg text-sm font-medium bg-[#0EA572] text-white hover:bg-[#087A54] transition-colors"
+                className="block w-full text-center px-4 py-2 rounded-lg text-sm font-medium bg-brand-600 text-white hover:bg-brand-700 transition-colors"
               >
                 {status === 'expired' ? 'Assinar agora' : 'Ver planos'}
               </a>

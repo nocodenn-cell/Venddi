@@ -140,6 +140,10 @@ export async function createFinancialAccount(params: {
 /**
  * Pay a financial account (mark as paid)
  */
+/**
+ * Registra um pagamento. `paidAmount` é o valor DESTE pagamento (campo "Valor a Pagar" da tela):
+ * ele é somado ao que já foi pago, e a conta fica paga quando o acumulado cobre o total.
+ */
 export async function payFinancialAccount(params: {
   accountId: string
   paidAmount: number
@@ -155,9 +159,9 @@ export async function payFinancialAccount(params: {
     const account = mockFinancialAccounts.find((a) => a.id === accountId)
     if (!account) throw new Error('Conta não encontrada')
 
-    account.paidAmount = paidAmount
+    account.paidAmount = Math.round((account.paidAmount + paidAmount) * 100) / 100
     account.paidAt = paidAt
-    account.status = paidAmount >= account.amount ? 'paid' : 'pending'
+    account.status = account.paidAmount >= account.amount ? 'paid' : 'pending'
     account.updatedAt = new Date().toISOString()
 
     return account
@@ -165,15 +169,24 @@ export async function payFinancialAccount(params: {
 
   // Real Supabase implementation
   try {
-    const account = mockFinancialAccounts.find((a) => a.id === accountId)
-    if (!account) throw new Error('Conta não encontrada')
+    // Busca a conta no banco (antes procurava na lista de teste em memória e sempre falhava).
+    // A RLS limita a busca às contas da empresa do usuário.
+    const { data: account, error: fetchError } = await supabase
+      .from('financial_accounts')
+      .select('amount, paid_amount, notes')
+      .eq('id', accountId)
+      .single()
 
-    const newStatus = paidAmount >= account.amount ? 'paid' : 'pending'
+    if (fetchError || !account) throw new Error('Conta não encontrada')
+
+    // Acumula com o que já foi pago (pagamentos parciais em várias vezes).
+    const totalPaid = Math.round((Number(account.paid_amount ?? 0) + paidAmount) * 100) / 100
+    const newStatus = totalPaid >= Number(account.amount) ? 'paid' : 'pending'
 
     const { data, error } = await supabase
       .from('financial_accounts')
       .update({
-        paid_amount: paidAmount,
+        paid_amount: totalPaid,
         paid_at: paidAt,
         status: newStatus,
         notes: notes || account.notes,

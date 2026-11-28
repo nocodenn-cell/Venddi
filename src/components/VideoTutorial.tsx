@@ -23,13 +23,13 @@ export function VideoTutorial({ title, description, videoUrl, thumbnailUrl, dura
           {thumbnailUrl ? (
             <img src={thumbnailUrl} alt={title} className="w-full h-full object-cover" />
           ) : (
-            <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#0EA572] to-[#087A54]">
+            <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-brand-600 to-brand-700">
               <Play className="h-12 w-12 text-white" />
             </div>
           )}
           <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors flex items-center justify-center">
             <div className="w-16 h-16 bg-white/90 rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-              <Play className="h-8 w-8 text-[#0EA572] ml-1" />
+              <Play className="h-8 w-8 text-brand-600 ml-1" />
             </div>
           </div>
           {duration && (

@@ -3,7 +3,8 @@ import { Link, useNavigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { Button, Input, Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui'
+import { Button, Input } from '@/components/ui'
+import { AuthShell } from '@/components/brand/AuthShell'
 import { useAuthStore } from '@/lib/store/auth'
 
 const registerSchema = z.object({
@@ -50,109 +51,101 @@ export function SignUpPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-[#F0FDF4] via-white to-[#ECFDF5] p-4">
-      <Card className="w-full max-w-lg">
-        <CardHeader className="text-center">
-          <div className="flex justify-center mb-4">
-            <div className="w-16 h-16 bg-[#0EA572] rounded-2xl flex items-center justify-center shadow-lg">
-              <svg width="36" height="36" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
-                <path d="M 18 20 L 30 42 L 42 20" stroke="white" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-                <path d="M 24 32 L 28 36 L 36 26" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="none" opacity="0.9"/>
-              </svg>
-            </div>
+    <AuthShell
+      width="wide"
+      title="Comece seu teste grátis"
+      description="15 dias com acesso completo. Sem cartão de crédito."
+    >
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
+        {info && (
+          <div role="status" className="rounded-lg border border-brand-200 bg-brand-50 p-3 text-sm text-brand-800">
+            {info}
           </div>
-          <CardTitle className="text-2xl">Comece seu teste grátis</CardTitle>
-          <CardDescription>15 dias grátis. Sem cartão de crédito.</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-            {info && (
-              <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-sm text-emerald-700">
-                {info}
-              </div>
-            )}
-            {error && (
-              <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">
-                {error}
-              </div>
-            )}
+        )}
+        {error && (
+          <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">
+            {error}
+          </div>
+        )}
 
-            <div className="bg-[#D1FAE5] border border-[#0EA572]/30 rounded-lg p-3 mb-4">
-              <p className="text-sm text-[#087A54] font-medium">
-                ✨ Você terá acesso completo por 15 dias, sem precisar cadastrar cartão.
-              </p>
-            </div>
+        <fieldset className="space-y-4">
+          <legend className="mb-3 text-xs font-semibold uppercase tracking-[0.12em] text-gray-500">Seus dados</legend>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Input
+              label="Seu nome"
+              autoComplete="name"
+              placeholder="João Silva"
+              error={errors.fullName?.message}
+              {...register('fullName')}
+            />
+            <Input
+              label="Email"
+              type="email"
+              autoComplete="email"
+              placeholder="joao@loja.com"
+              error={errors.email?.message}
+              {...register('email')}
+            />
+          </div>
 
-            <div className="grid grid-cols-2 gap-4">
-              <Input
-                label="Seu nome"
-                placeholder="João Silva"
-                error={errors.fullName?.message}
-                {...register('fullName')}
-              />
-              <Input
-                label="Email"
-                type="email"
-                placeholder="joao@loja.com"
-                error={errors.email?.message}
-                {...register('email')}
-              />
-            </div>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Input
+              label="Senha"
+              type="password"
+              autoComplete="new-password"
+              placeholder="••••••••"
+              error={errors.password?.message}
+              {...register('password')}
+            />
+            <Input
+              label="Confirmar senha"
+              type="password"
+              autoComplete="new-password"
+              placeholder="••••••••"
+              error={errors.confirmPassword?.message}
+              {...register('confirmPassword')}
+            />
+          </div>
+        </fieldset>
 
-            <div className="grid grid-cols-2 gap-4">
-              <Input
-                label="Senha"
-                type="password"
-                placeholder="••••••••"
-                error={errors.password?.message}
-                {...register('password')}
-              />
-              <Input
-                label="Confirmar senha"
-                type="password"
-                placeholder="••••••••"
-                error={errors.confirmPassword?.message}
-                {...register('confirmPassword')}
-              />
-            </div>
+        <fieldset className="space-y-4 border-t border-gray-200 pt-5">
+          <legend className="sr-only">Dados da loja</legend>
+          <p aria-hidden="true" className="text-xs font-semibold uppercase tracking-[0.12em] text-gray-500">Dados da loja</p>
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Input
+              label="Nome da loja"
+              autoComplete="organization"
+              placeholder="Minha Loja"
+              error={errors.companyName?.message}
+              {...register('companyName')}
+            />
+            <Input
+              label="CNPJ"
+              inputMode="numeric"
+              placeholder="00.000.000/0001-00"
+              error={errors.cnpj?.message}
+              {...register('cnpj')}
+            />
+          </div>
+        </fieldset>
 
-            <div className="border-t border-gray-200 pt-4">
-              <p className="text-sm font-medium text-gray-700 mb-3">Dados da loja</p>
-              <div className="grid grid-cols-2 gap-4">
-                <Input
-                  label="Nome da loja"
-                  placeholder="Minha Loja"
-                  error={errors.companyName?.message}
-                  {...register('companyName')}
-                />
-                <Input
-                  label="CNPJ"
-                  placeholder="00.000.000/0001-00"
-                  error={errors.cnpj?.message}
-                  {...register('cnpj')}
-                />
-              </div>
-            </div>
+        <Button type="submit" size="lg" className="w-full" isLoading={isLoading}>
+          Criar minha conta grátis
+        </Button>
 
-            <Button type="submit" className="w-full" isLoading={isLoading}>
-              Criar minha conta grátis
-            </Button>
+        <p className="text-center text-sm text-gray-600">
+          Já tem uma conta?{' '}
+          <Link to="/login" className="font-semibold text-brand-700 hover:underline">
+            Fazer login
+          </Link>
+        </p>
 
-            <div className="text-center text-sm text-gray-600">
-              Já tem uma conta?{' '}
-              <Link to="/login" className="text-[#0EA572] font-medium hover:underline">
-                Fazer login
-              </Link>
-            </div>
-
-            <p className="text-xs text-gray-500 text-center">
-              Ao criar sua conta, você concorda com nossos{' '}
-              <a href="#" className="underline">Termos de Uso</a> e{' '}
-              <a href="#" className="underline">Política de Privacidade</a>.
-            </p>
-          </form>
-        </CardContent>
-      </Card>
-    </div>
+        <p className="text-center text-xs text-gray-500">
+          Ao criar sua conta, você concorda com nossos{' '}
+          <a href="/termos/" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-700">Termos de Uso</a> e{' '}
+          <a href="/privacidade/" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-700">Política de Privacidade</a>.
+        </p>
+      </form>
+    </AuthShell>
   )
 }

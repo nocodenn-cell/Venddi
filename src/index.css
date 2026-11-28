@@ -1,18 +1,164 @@
 @import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
+
+/* ============================================================
+   Venddi — design tokens
+   - brand: verde Venddi (#0EA572 = brand-500, cor do logo).
+     Texto e botões usam brand-600+ para contraste AA (>= 4.5:1 sobre branco).
+   - emerald é remapeado para a mesma escala, para que telas antigas
+     que usam emerald-* fiquem coerentes sem tocar na lógica delas.
+   - gray: neutro sóbrio, levemente frio, para leitura longa em operação.
+   ============================================================ */
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  --color-brand-50: #eefbf5;
+  --color-brand-100: #d3f5e5;
+  --color-brand-200: #a8ebcc;
+  --color-brand-300: #6fd9ac;
+  --color-brand-400: #2fbf87;
+  --color-brand-500: #0ea572;
+  --color-brand-600: #0a845b;
+  --color-brand-700: #087050;
+  --color-brand-800: #075a41;
+  --color-brand-900: #064a36;
+  --color-brand-950: #03291e;
+
+  --color-emerald-50: #eefbf5;
+  --color-emerald-100: #d3f5e5;
+  --color-emerald-200: #a8ebcc;
+  --color-emerald-300: #6fd9ac;
+  --color-emerald-400: #2fbf87;
+  --color-emerald-500: #0ea572;
+  --color-emerald-600: #0a845b;
+  --color-emerald-700: #087050;
+  --color-emerald-800: #075a41;
+  --color-emerald-900: #064a36;
+
+  --color-gray-50: #f7f8f8;
+  --color-gray-100: #eff1f1;
+  --color-gray-200: #e2e5e6;
+  --color-gray-300: #cbd0d2;
+  --color-gray-400: #9aa2a6;
+  --color-gray-500: #646d72;
+  --color-gray-600: #4b5459;
+  --color-gray-700: #373f43;
+  --color-gray-800: #232a2d;
+  --color-gray-900: #141a1d;
+  --color-gray-950: #0b1012;
+
+  --radius-lg: 0.625rem;
+  --radius-xl: 0.875rem;
+  --radius-2xl: 1.125rem;
+
+  --shadow-sm: 0 1px 2px 0 rgb(20 26 29 / 0.05);
+  --shadow-md: 0 2px 4px -1px rgb(20 26 29 / 0.06), 0 6px 16px -4px rgb(20 26 29 / 0.08);
+  --shadow-lg: 0 4px 8px -2px rgb(20 26 29 / 0.06), 0 16px 32px -8px rgb(20 26 29 / 0.12);
+  --shadow-xl: 0 8px 16px -4px rgb(20 26 29 / 0.08), 0 28px 56px -12px rgb(20 26 29 / 0.18);
+
+  /* Curvas de movimento (skills animate / emil-design-eng) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
 
 @layer base {
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
   }
-  
+
   body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-family: var(--font-sans);
+    color: var(--color-gray-900);
+    background-color: var(--color-gray-50);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3 {
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+
+  /* Foco visível consistente para teclado (WCAG 2.4.7) */
+  :where(a, button, [role="button"], summary, input[type="checkbox"], input[type="radio"]):focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-100);
+    color: var(--color-brand-900);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
 }
 
 @layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Feedback de toque: botões e itens pressionáveis (100–160ms, ease-out) */
+  .pressable {
+    transition-property: transform, background-color, color, border-color, box-shadow, opacity;
+    transition-duration: 160ms;
+    transition-timing-function: var(--ease-out);
+  }
+  .pressable:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  /* Entrada única (telas de autenticação / páginas públicas).
+     Usa --delay por item; reduced-motion vira só opacidade, sem atraso. */
+  .enter-stagger > * {
+    animation: venddi-enter 520ms var(--ease-out) both;
+    animation-delay: var(--delay, 0ms);
+  }
+
+  .enter-modal {
+    animation: venddi-pop 200ms var(--ease-out) both;
+  }
+  .enter-overlay {
+    animation: venddi-fade 200ms var(--ease-out) both;
+  }
+
+  @keyframes venddi-enter {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+  @keyframes venddi-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.96) translateY(4px);
+    }
+  }
+  @keyframes venddi-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .enter-stagger > *,
+    .enter-modal {
+      animation-name: venddi-fade;
+      animation-delay: 0ms;
+    }
+    .pressable:active:not(:disabled) {
+      transform: none;
+    }
+  }
+
   @keyframes scroll {
     0% {
       transform: translateX(0);
@@ -37,5 +183,15 @@
 
   .animate-scroll-fast {
     animation: scroll-fast 25s linear infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animate-scroll,
+    .animate-scroll-fast,
+    .animate-pulse,
+    .animate-bounce {
+      animation-duration: 0s !important;
+      animation-iteration-count: 1 !important;
+    }
   }
 }

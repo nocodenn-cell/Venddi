@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Card, CardHeader, CardTitle, CardDescription, CardContent, Button, Input } from '@/components/ui'
+import { Button, Input } from '@/components/ui'
+import { AuthShell } from '@/components/brand/AuthShell'
 import { supabase, isSupabaseConfigured } from '@/lib/supabase'
 import { parseInviteLinkError } from '@/lib/invite'
 
@@ -58,52 +59,46 @@ export function SetPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-emerald-50 via-white to-teal-50 p-4">
-      <Card className="w-full max-w-md">
-        <CardHeader className="text-center">
-          <CardTitle>Definir senha</CardTitle>
-          <CardDescription>Crie a senha para acessar a Venddi</CardDescription>
-        </CardHeader>
-        <CardContent>
-          {hasSession === null && <p className="text-sm text-gray-500 text-center">Verificando convite...</p>}
+    <AuthShell title="Definir senha" description="Crie a senha para acessar a Venddi.">
+      {hasSession === null && (
+        <p role="status" className="text-sm text-gray-500">Verificando convite...</p>
+      )}
 
-          {hasSession === false && (
-            <div className="space-y-4 text-center">
-              <p className="text-sm text-red-700">
-                {linkError === 'expired'
-                  ? 'Este convite expirou. Peça ao administrador da sua loja para reenviar o convite.'
-                  : 'Este link é inválido ou já foi usado. Peça ao administrador da sua loja um novo convite.'}
-              </p>
-              <Button variant="outline" onClick={() => navigate('/login')}>Ir para o login</Button>
-            </div>
-          )}
+      {hasSession === false && (
+        <div className="space-y-4">
+          <p role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">
+            {linkError === 'expired'
+              ? 'Este convite expirou. Peça ao administrador da sua loja para reenviar o convite.'
+              : 'Este link é inválido ou já foi usado. Peça ao administrador da sua loja um novo convite.'}
+          </p>
+          <Button variant="outline" onClick={() => navigate('/login')}>Ir para o login</Button>
+        </div>
+      )}
 
-          {hasSession && (
-            <form onSubmit={submit} className="space-y-4">
-              {error && (
-                <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">{error}</div>
-              )}
-              <Input
-                label="Nova senha"
-                type="password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                autoComplete="new-password"
-              />
-              <Input
-                label="Confirmar senha"
-                type="password"
-                value={confirm}
-                onChange={(e) => setConfirm(e.target.value)}
-                autoComplete="new-password"
-              />
-              <Button type="submit" className="w-full" disabled={saving}>
-                {saving ? 'Salvando...' : 'Definir senha e entrar'}
-              </Button>
-            </form>
+      {hasSession && (
+        <form onSubmit={submit} className="space-y-5">
+          {error && (
+            <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">{error}</div>
           )}
-        </CardContent>
-      </Card>
-    </div>
+          <Input
+            label="Nova senha"
+            type="password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            autoComplete="new-password"
+          />
+          <Input
+            label="Confirmar senha"
+            type="password"
+            value={confirm}
+            onChange={(e) => setConfirm(e.target.value)}
+            autoComplete="new-password"
+          />
+          <Button type="submit" size="lg" className="w-full" disabled={saving}>
+            {saving ? 'Salvando...' : 'Definir senha e entrar'}
+          </Button>
+        </form>
+      )}
+    </AuthShell>
   )
 }
