@@ -2,7 +2,6 @@
 
 ## P0 — Quebrado/travado
 
-- Tela Início (`/app/inicio`, DashboardPage) mostra números fixos de exemplo (R$ 2.450, 12 pedidos, R$ 8.750 em caixa) como se fossem reais: ligar aos dados da loja ou rotular como exemplo.
 - Aplicar a migration 021 no Supabase: já feito em 2026-10-21 (ver Feito). Confirmar com `npx supabase migration list`.
 - Validar em uso real o convite de funcionário (convidar, abrir o link, definir senha, entrar) — depende de SMTP configurado e do link `/convite` no domínio de produção.
 - Confirmar `APP_URL` = `https://venddipdv.com` e as Redirect URLs no painel do Supabase.
@@ -50,7 +49,7 @@
 - 2026-11-28 — Financeiro: pagamento de contas voltou a funcionar com o banco (buscava a conta na lista de teste em memória); teste de regressão incluído.
 - 2026-11-28 — Demonstração pública `/demonstracao` (Sprint 1): telas reais com dados fictícios em memória, reinício, faixa de aviso, CSP e verificação de isolamento no build; grade do PDV lendo o catálogo real; WhatsApp oficial na landing.
 - 2026-11-28 — Redesign visual: tokens de marca com contraste AA, fonte Plus Jakarta Sans, layout do app responsivo (gaveta no celular), login/cadastro/convite novos e landing comercial com módulos reais e animações GSAP com reduced-motion.
+- 2026-11-05 — Merge com `main` resolvido (`cancel_sale_with_reversal` com 2 argumentos) e migrations 022–028 aplicadas no Supabase.
 - 2026-10-21 — Migration 021 aplicada no Supabase e Edge Function `invite-employee` publicada (versão 4).
 - 2026-10-21 — Sprint do caixa: fechamento por caixa/período e cancelamento de venda com auditoria (PR #8).
 - 2026-10-21 — Convites de funcionários: reenvio, cancelamento, status e bloqueio de escalada (PR #7).
-- 2026-10-21 — Central de Funcionários com comissão e desconto de 5% em dinheiro no PDV.
