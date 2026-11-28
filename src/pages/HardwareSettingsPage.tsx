@@ -126,7 +126,7 @@ export function HardwareSettingsPage() {
         <CardHeader>
           <div className="flex items-center justify-between">
             <CardTitle className="flex items-center gap-2">
-              <Printer className="h-5 w-5 text-[#0EA572]" />
+              <Printer className="h-5 w-5 text-brand-600" />
               Impressora Térmica
             </CardTitle>
             <div className="flex items-center gap-2">
@@ -195,7 +195,7 @@ export function HardwareSettingsPage() {
         <CardHeader>
           <div className="flex items-center justify-between">
             <CardTitle className="flex items-center gap-2">
-              <ScanLine className="h-5 w-5 text-[#0EA572]" />
+              <ScanLine className="h-5 w-5 text-brand-600" />
               Leitor de Código de Barras
             </CardTitle>
             <div className="flex items-center gap-2">
@@ -248,7 +248,7 @@ export function HardwareSettingsPage() {
         <CardHeader>
           <div className="flex items-center justify-between">
             <CardTitle className="flex items-center gap-2">
-              <Wallet className="h-5 w-5 text-[#0EA572]" />
+              <Wallet className="h-5 w-5 text-brand-600" />
               Gaveta de Dinheiro
             </CardTitle>
             <div className="flex items-center gap-2">

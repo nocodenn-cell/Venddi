@@ -1,6 +1,12 @@
 import { z } from 'zod'
 
-export const SEGMENTOS = ['Moda e acessórios', 'Mercadinho / conveniência', 'Variedades / importados', 'Cosméticos', 'Material de construção', 'Outro'] as const
+// Público prioritário: mercadinhos e mercearias; expansão para supermercados de médio porte.
+// Texto livre no banco (commercial_leads.segment, 2 a 60 caracteres).
+export const SEGMENTOS = ['Mercadinho / mercearia', 'Supermercado', 'Conveniência / padaria', 'Outro varejo'] as const
+export type Segmento = (typeof SEGMENTOS)[number]
+
+/** Dados para a página /obrigado: ficam só na aba (sessionStorage), nunca na URL. */
+export const THANKS_KEY = 'venddi_lead_obrigado'
 
 export const leadSchema = z.object({
   nome: z.string().trim().min(2, 'Informe seu nome').max(80),

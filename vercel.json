@@ -1,11 +1,52 @@
 {
   "routes": [
-    { "src": "/", "dest": "https://landing-jinlong.vercel.app/" },
-    { "src": "/obrigado/?", "dest": "https://landing-jinlong.vercel.app/obrigado/" },
-    { "src": "/_next/(.*)", "dest": "https://landing-jinlong.vercel.app/_next/$1" },
-    { "src": "/sitemap\\.xml", "dest": "https://landing-jinlong.vercel.app/sitemap.xml" },
-    { "src": "/robots\\.txt", "dest": "https://landing-jinlong.vercel.app/robots.txt" },
-    { "handle": "filesystem" },
-    { "src": "/(.*)", "dest": "/index.html" }
+    {
+      "src": "/",
+      "dest": "https://landing-jinlong.vercel.app/"
+    },
+    {
+      "src": "/obrigado/?",
+      "dest": "https://landing-jinlong.vercel.app/obrigado/"
+    },
+    {
+      "src": "/mercadinhos/?",
+      "dest": "https://landing-jinlong.vercel.app/mercadinhos/"
+    },
+    {
+      "src": "/supermercados/?",
+      "dest": "https://landing-jinlong.vercel.app/supermercados/"
+    },
+    {
+      "src": "/contato/?",
+      "dest": "https://landing-jinlong.vercel.app/contato/"
+    },
+    {
+      "src": "/_next/(.*)",
+      "dest": "https://landing-jinlong.vercel.app/_next/$1"
+    },
+    {
+      "src": "/sitemap\\.xml",
+      "dest": "https://landing-jinlong.vercel.app/sitemap.xml"
+    },
+    {
+      "src": "/robots\\.txt",
+      "dest": "https://landing-jinlong.vercel.app/robots.txt"
+    },
+    {
+      "src": "/demonstracao(?!/assets/)(/.*)?",
+      "dest": "/demonstracao/index.html",
+      "headers": {
+        "Content-Security-Policy": "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'none'; object-src 'none'",
+        "X-Robots-Tag": "noindex",
+        "Cache-Control": "no-cache"
+      }
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/index.html"
+    }
   ]
 }

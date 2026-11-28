@@ -75,7 +75,7 @@ export function SalesTrendChart({ companyId }: SalesTrendChartProps) {
       <CardHeader>
         <div className="flex items-center justify-between">
           <CardTitle className="flex items-center gap-2">
-            <TrendingUp className="h-5 w-5 text-[#0EA572]" />
+            <TrendingUp className="h-5 w-5 text-brand-600" />
             Tendência de Vendas
           </CardTitle>
           <Select
@@ -107,7 +107,7 @@ export function SalesTrendChart({ companyId }: SalesTrendChartProps) {
                     title={`${day}: R$ ${salesByDay[day].total.toFixed(2)}`}
                   >
                     <div
-                      className="w-full bg-[#0EA572] rounded-t hover:bg-[#087A54] transition-colors cursor-pointer"
+                      className="w-full bg-brand-600 rounded-t hover:bg-brand-700 transition-colors cursor-pointer"
                       style={{ height: `${height}%`, minHeight: '4px' }}
                     />
                     {days.length <= 15 && (

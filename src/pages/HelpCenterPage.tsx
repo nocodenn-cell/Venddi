@@ -99,7 +99,7 @@ export function HelpCenterPage() {
           onClick={() => setActiveTab('faq')}
           className={`px-4 py-2 font-medium text-sm transition-colors ${
             activeTab === 'faq'
-              ? 'text-[#0EA572] border-b-2 border-[#0EA572]'
+              ? 'text-brand-600 border-b-2 border-brand-600'
               : 'text-gray-600 hover:text-gray-900'
           }`}
         >
@@ -110,7 +110,7 @@ export function HelpCenterPage() {
           onClick={() => setActiveTab('videos')}
           className={`px-4 py-2 font-medium text-sm transition-colors ${
             activeTab === 'videos'
-              ? 'text-[#0EA572] border-b-2 border-[#0EA572]'
+              ? 'text-brand-600 border-b-2 border-brand-600'
               : 'text-gray-600 hover:text-gray-900'
           }`}
         >
@@ -121,7 +121,7 @@ export function HelpCenterPage() {
           onClick={() => setActiveTab('contact')}
           className={`px-4 py-2 font-medium text-sm transition-colors ${
             activeTab === 'contact'
-              ? 'text-[#0EA572] border-b-2 border-[#0EA572]'
+              ? 'text-brand-600 border-b-2 border-brand-600'
               : 'text-gray-600 hover:text-gray-900'
           }`}
         >
@@ -192,7 +192,7 @@ export function HelpCenterPage() {
           <Card>
             <CardHeader>
               <CardTitle className="flex items-center gap-2">
-                <MessageCircle className="h-5 w-5 text-[#0EA572]" />
+                <MessageCircle className="h-5 w-5 text-brand-600" />
                 Chat de Suporte
               </CardTitle>
             </CardHeader>

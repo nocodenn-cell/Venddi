@@ -1,10 +1,10 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { KEYWORDS, SITE_URL } from '@/lib/site'
 import './globals.css'
 import Tracking from './Tracking'
 
 const title = 'Venddi · Sistema PDV e frente de caixa para loja em Camaragibe, Recife e PE'
-const description = 'Gestão simples para vender mais: PDV para loja com frente de caixa, leitor de código de barras, estoque e financeiro. Teste grátis por 7 dias.'
+const description = 'PDV e gestão para mercadinhos e lojas: frente de caixa com leitor de código de barras, fechamento de caixa conferido, estoque, vendas e financeiro. Teste grátis por 7 dias.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -17,6 +17,19 @@ export const metadata: Metadata = {
   ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ? { verification: { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION } } : {}),
 }
 
+export const viewport: Viewport = { themeColor: '#0a845b' }
+
+// Marca o documento para animar (antes da primeira pintura) só quando o usuário
+// não pediu menos movimento. Sem esta classe, nenhum conteúdo começa escondido.
+const motionFlag = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('motion-ok')}catch(e){}`
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return <html lang="pt-BR"><body>{children}<Tracking /></body></html>
+  return (
+    <html lang="pt-BR" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: motionFlag }} />
+      </head>
+      <body>{children}<Tracking /></body>
+    </html>
+  )
 }

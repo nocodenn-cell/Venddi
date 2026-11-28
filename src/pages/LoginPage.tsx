@@ -4,7 +4,8 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { loginSchema, type LoginInput } from '@/lib/schemas'
 import { useAuthStore } from '@/lib/store/auth'
-import { Button, Input, Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui'
+import { Button, Input } from '@/components/ui'
+import { AuthShell } from '@/components/brand/AuthShell'
 
 export function LoginPage() {
   const navigate = useNavigate()
@@ -30,73 +31,59 @@ export function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-emerald-50 via-white to-teal-50 p-4">
-      <Card className="w-full max-w-md">
-        <CardHeader className="text-center">
-          <div className="flex justify-center mb-4">
-            <div className="w-16 h-16 bg-[#0EA572] rounded-2xl flex items-center justify-center shadow-lg">
-              <svg width="36" height="36" viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg">
-                <path d="M 18 20 L 30 42 L 42 20" stroke="white" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" fill="none"/>
-                <path d="M 24 32 L 28 36 L 36 26" stroke="white" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" fill="none" opacity="0.9"/>
-              </svg>
-            </div>
+    <AuthShell title="Entrar no Venddi" description="Acesse o caixa e a gestão da sua loja.">
+      <form onSubmit={handleSubmit(onSubmit)} className="space-y-5" noValidate>
+        {error && (
+          <div role="alert" className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800">
+            {error}
           </div>
-          <CardTitle className="text-2xl">Bem-vindo ao Venddi</CardTitle>
-          <CardDescription>Gestão simples para vender mais</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <form onSubmit={handleSubmit(onSubmit)} className="space-y-4">
-            {error && (
-              <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-sm text-red-700">
-                {error}
-              </div>
-            )}
-            
-            <Input
-              label="Email"
-              type="email"
-              placeholder="seu@email.com"
-              error={errors.email?.message}
-              {...register('email')}
-            />
+        )}
 
-            <Input
-              label="Senha"
-              type="password"
-              placeholder="••••••••"
-              error={errors.password?.message}
-              {...register('password')}
-            />
+        <Input
+          label="E-mail"
+          type="email"
+          autoComplete="email"
+          placeholder="seu@email.com"
+          error={errors.email?.message}
+          {...register('email')}
+        />
 
-            <div className="flex items-center justify-between">
-              <label className="flex items-center gap-2 text-sm text-gray-600">
-                <input type="checkbox" className="rounded border-gray-300" />
-                Lembrar de mim
-              </label>
-              <a href="#" className="text-sm text-emerald-600 hover:underline">
-                Esqueci a senha
-              </a>
-            </div>
+        <Input
+          label="Senha"
+          type="password"
+          autoComplete="current-password"
+          placeholder="••••••••"
+          error={errors.password?.message}
+          {...register('password')}
+        />
 
-            <Button type="submit" className="w-full" isLoading={isLoading}>
-              Entrar
-            </Button>
+        <div className="flex items-center justify-between">
+          <label className="flex items-center gap-2 text-sm text-gray-700">
+            <input type="checkbox" className="h-4 w-4 rounded border-gray-300 accent-brand-600" />
+            Lembrar de mim
+          </label>
+          <a href="#" className="text-sm font-medium text-brand-700 hover:underline">
+            Esqueci a senha
+          </a>
+        </div>
 
-            <div className="text-center text-sm text-gray-600">
-              Não tem uma conta?{' '}
-              <Link to="/cadastro" className="text-[#0EA572] font-medium hover:underline">
-                Criar conta grátis
-              </Link>
-            </div>
+        <Button type="submit" size="lg" className="w-full" isLoading={isLoading}>
+          Entrar
+        </Button>
 
-            {import.meta.env.DEV && (
-              <div className="mt-4 p-3 rounded-lg bg-blue-50 border border-blue-200 text-xs text-blue-700">
-                <strong>Demo (somente dev):</strong> admin@venddi.com / admin123
-              </div>
-            )}
-          </form>
-        </CardContent>
-      </Card>
-    </div>
+        <p className="text-center text-sm text-gray-600">
+          Não tem uma conta?{' '}
+          <Link to="/cadastro" className="font-semibold text-brand-700 hover:underline">
+            Criar conta grátis
+          </Link>
+        </p>
+
+        {import.meta.env.DEV && (
+          <div className="rounded-lg border border-sky-200 bg-sky-50 p-3 text-xs text-sky-800">
+            <strong>Demo (somente dev):</strong> admin@venddi.com / admin123
+          </div>
+        )}
+      </form>
+    </AuthShell>
   )
 }

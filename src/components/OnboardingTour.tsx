@@ -125,7 +125,7 @@ export function OnboardingTour() {
   if (!isOpen) return null
 
   return (
-    <Modal isOpen={isOpen} onClose={handleClose} size="lg">
+    <Modal isOpen={isOpen} onClose={handleClose} size="lg" showCloseButton={false}>
       <div className="p-6">
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
@@ -141,10 +141,12 @@ export function OnboardingTour() {
             </div>
           </div>
           <button
+            type="button"
             onClick={handleClose}
-            className="text-gray-400 hover:text-gray-600 transition-colors"
+            aria-label="Fechar tour"
+            className="pressable inline-flex h-9 w-9 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-900"
           >
-            <X className="h-5 w-5" />
+            <X className="h-5 w-5" aria-hidden="true" />
           </button>
         </div>
 
@@ -156,7 +158,7 @@ export function OnboardingTour() {
                 {step.completed ? (
                   <CheckCircle className="h-6 w-6 text-green-500" />
                 ) : index === currentStep ? (
-                  <div className="h-6 w-6 rounded-full bg-[#0EA572] flex items-center justify-center">
+                  <div className="h-6 w-6 rounded-full bg-brand-600 flex items-center justify-center">
                     <span className="text-white text-xs font-bold">{index + 1}</span>
                   </div>
                 ) : (
