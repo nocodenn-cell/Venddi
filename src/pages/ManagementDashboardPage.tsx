@@ -120,7 +120,7 @@ export function ManagementDashboardPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-96">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#0EA572]"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-brand-600"></div>
       </div>
     )
   }
@@ -140,7 +140,7 @@ export function ManagementDashboardPage() {
             onClick={() => setPeriod('today')}
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
               period === 'today'
-                ? 'bg-[#0EA572] text-white'
+                ? 'bg-brand-600 text-white'
                 : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
             }`}
           >
@@ -150,7 +150,7 @@ export function ManagementDashboardPage() {
             onClick={() => setPeriod('week')}
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
               period === 'week'
-                ? 'bg-[#0EA572] text-white'
+                ? 'bg-brand-600 text-white'
                 : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
             }`}
           >
@@ -160,7 +160,7 @@ export function ManagementDashboardPage() {
             onClick={() => setPeriod('month')}
             className={`px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
               period === 'month'
-                ? 'bg-[#0EA572] text-white'
+                ? 'bg-brand-600 text-white'
                 : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
             }`}
           >
@@ -180,7 +180,7 @@ export function ManagementDashboardPage() {
                   R$ {totalRevenue.toFixed(2)}
                 </p>
               </div>
-              <DollarSign className="h-8 w-8 text-[#0EA572]" />
+              <DollarSign className="h-8 w-8 text-brand-600" />
             </div>
           </CardContent>
         </Card>
@@ -261,7 +261,7 @@ export function ManagementDashboardPage() {
       <Card>
         <CardHeader>
           <CardTitle className="flex items-center gap-2">
-            <Package className="h-5 w-5 text-[#0EA572]" />
+            <Package className="h-5 w-5 text-brand-600" />
             Produtos Mais Vendidos
           </CardTitle>
         </CardHeader>
@@ -278,8 +278,8 @@ export function ManagementDashboardPage() {
                   className="flex items-center justify-between p-3 bg-gray-50 rounded-lg"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 bg-[#D1FAE5] rounded-lg flex items-center justify-center">
-                      <span className="text-sm font-bold text-[#0EA572]">
+                    <div className="w-8 h-8 bg-brand-100 rounded-lg flex items-center justify-center">
+                      <span className="text-sm font-bold text-brand-600">
                         {index + 1}
                       </span>
                     </div>
@@ -290,7 +290,7 @@ export function ManagementDashboardPage() {
                       </p>
                     </div>
                   </div>
-                  <p className="font-semibold text-[#0EA572]">
+                  <p className="font-semibold text-brand-600">
                     R$ {product.total.toFixed(2)}
                   </p>
                 </div>

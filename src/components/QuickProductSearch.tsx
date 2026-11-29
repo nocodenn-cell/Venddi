@@ -131,7 +131,7 @@ export function QuickProductSearch({
         >
           {isSearching ? (
             <div className="p-4 text-center text-gray-500">
-              <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-[#0EA572] mx-auto mb-2"></div>
+              <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-brand-600 mx-auto mb-2"></div>
               Buscando produtos...
             </div>
           ) : results.length === 0 ? (
@@ -146,7 +146,7 @@ export function QuickProductSearch({
                   key={product.id}
                   onClick={() => handleSelect(product)}
                   className={`w-full p-3 flex items-center gap-3 hover:bg-gray-50 transition-colors text-left ${
-                    index === selectedIndex ? 'bg-[#D1FAE5]' : ''
+                    index === selectedIndex ? 'bg-brand-100' : ''
                   }`}
                 >
                   <div className="w-12 h-12 bg-gray-100 rounded-lg flex items-center justify-center flex-shrink-0">
@@ -160,7 +160,7 @@ export function QuickProductSearch({
                     </div>
                   </div>
                   <div className="text-right flex-shrink-0">
-                    <p className="font-bold text-[#0EA572]">
+                    <p className="font-bold text-brand-600">
                       R$ {product.sellPrice.toFixed(2)}
                     </p>
                     <p className="text-xs text-gray-500">

@@ -2,7 +2,7 @@
 
 ## Overview
 
-Venddi is a SaaS business management system for small Brazilian retail stores, built from scratch by Mature Code.
+Venddi is a SaaS business management system for small Brazilian retail stores, built from scratch by Nature Code.
 
 **Tagline:** *Gestão simples para vender mais.*
 

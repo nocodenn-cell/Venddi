@@ -101,7 +101,7 @@ export function SetupChecklist() {
         <div className="mb-4">
           <div className="w-full bg-gray-200 rounded-full h-2">
             <div
-              className="bg-[#0EA572] h-2 rounded-full transition-all duration-300"
+              className="bg-brand-600 h-2 rounded-full transition-all duration-300"
               style={{ width: `${progressPercentage}%` }}
             />
           </div>
@@ -119,7 +119,7 @@ export function SetupChecklist() {
               className={`w-full flex items-start gap-3 p-3 rounded-lg border transition-all ${
                 task.completed
                   ? 'bg-green-50 border-green-200'
-                  : 'bg-white border-gray-200 hover:border-[#0EA572] hover:bg-green-50'
+                  : 'bg-white border-gray-200 hover:border-brand-600 hover:bg-green-50'
               }`}
             >
               <div className={`mt-0.5 ${task.completed ? 'text-green-500' : 'text-gray-400'}`}>

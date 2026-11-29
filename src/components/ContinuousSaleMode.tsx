@@ -19,7 +19,7 @@ export function ContinuousSaleMode({
         onClick={onToggle}
         className={`flex items-center gap-2 px-4 py-2 rounded-lg transition-all ${
           isActive
-            ? 'bg-[#0EA572] text-white'
+            ? 'bg-brand-600 text-white'
             : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
         }`}
       >
@@ -34,7 +34,7 @@ export function ContinuousSaleMode({
       </button>
       {isActive && salesCount > 0 && (
         <div className="text-sm text-gray-600">
-          <span className="font-semibold text-[#0EA572]">{salesCount}</span>{' '}
+          <span className="font-semibold text-brand-600">{salesCount}</span>{' '}
           {salesCount === 1 ? 'venda' : 'vendas'} realizada{salesCount === 1 ? '' : 's'}
         </div>
       )}

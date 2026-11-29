@@ -182,7 +182,7 @@ export function CashRegisterPage() {
   if (loading) {
     return (
       <div className="flex items-center justify-center h-96">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-[#0EA572]"></div>
+        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-brand-600"></div>
       </div>
     )
   }
@@ -254,7 +254,7 @@ export function CashRegisterPage() {
                 </div>
                 <div>
                   <p className="text-sm text-gray-600">Saldo Esperado</p>
-                  <p className="text-lg font-semibold text-[#0EA572]">
+                  <p className="text-lg font-semibold text-brand-600">
                     R$ {calculateExpectedBalance().toFixed(2)}
                   </p>
                 </div>
@@ -273,7 +273,7 @@ export function CashRegisterPage() {
                       R$ {cashRegister.totalSales.toFixed(2)}
                     </p>
                   </div>
-                  <TrendingUp className="h-8 w-8 text-[#0EA572]" />
+                  <TrendingUp className="h-8 w-8 text-brand-600" />
                 </div>
               </CardContent>
             </Card>

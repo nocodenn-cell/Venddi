@@ -53,3 +53,9 @@ temp/
 
 # Supabase CLI local state
 supabase/.temp/
+
+# Claude Code local skill links
+.claude/
+
+# Claude Code local skill links
+.claude/
