@@ -115,6 +115,17 @@ export const getCashMovements: typeof Real.getCashMovements = async (cashRegiste
     .map((m) => ({ ...m }))
 }
 
+// Mesma regra da API real: soma os pagamentos por forma, sem vendas canceladas.
+export const getSalePaymentTotals: typeof Real.getSalePaymentTotals = async (cashRegisterId) => {
+  await latency(200)
+  const totals = new Map<string, number>()
+  for (const sale of db().sales) {
+    if (sale.cashRegisterId !== cashRegisterId || sale.status === 'cancelled') continue
+    for (const p of sale.payments) totals.set(p.method, (totals.get(p.method) ?? 0) + p.amount)
+  }
+  return [...totals].map(([method, total]) => ({ method, total: round2(total) }))
+}
+
 export const getOpenCashRegister: typeof Real.getOpenCashRegister = async (operatorId) => {
   await latency(80)
   const r = db().cashRegisters.find((x) => x.operatorId === operatorId && x.status === 'open')
