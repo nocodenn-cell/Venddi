@@ -21,6 +21,13 @@ interface CartItem {
   quantity: number
 }
 
+interface GridProduct {
+  id: string
+  name: string
+  sku: string
+  price: number
+}
+
 interface Payment {
   method: 'cash' | 'credit_card' | 'debit_card' | 'pix'
   amount: number
@@ -102,18 +109,25 @@ function PDVSalesScreen() {
     checkCashRegister()
   }, [user])
 
-  // Produtos reais da empresa: os ids são os mesmos da busca rápida e da venda (create_atomic_sale)
-  const [products, setProducts] = useState<Array<{ id: string; name: string; sku: string; price: number }>>([])
+  // Grade de atalho: produtos ativos do catálogo da loja (antes eram 5 produtos fixos de teste).
+  const [products, setProducts] = useState<GridProduct[]>([])
+  const [productsError, setProductsError] = useState<string | null>(null)
 
   useEffect(() => {
-    getProducts({ isActive: true }, { page: 1, pageSize: 100 })
-      .then((result) =>
-        setProducts(result.data.map((p) => ({ id: p.id, name: p.name, sku: p.sku, price: p.sellPrice })))
-      )
-      .catch((err) => setError(err instanceof Error ? err.message : 'Erro ao carregar produtos'))
+    let active = true
+    getProducts({ isActive: true }, { page: 1, pageSize: 60 })
+      .then(({ data }) => {
+        if (!active) return
+        setProducts(data.map((p) => ({ id: p.id, name: p.name, sku: p.sku, price: p.sellPrice })))
+        setProductsError(null)
+      })
+      .catch(() => active && setProductsError('Não foi possível carregar os produtos. Use a busca acima.'))
+    return () => {
+      active = false
+    }
   }, [])
 
-  const addToCart = (product: typeof products[0]) => {
+  const addToCart = (product: GridProduct) => {
     const existingItem = cart.find(item => item.id === product.id)
     if (existingItem) {
       setCart(cart.map(item => 
@@ -141,6 +155,7 @@ function PDVSalesScreen() {
   }
 
   const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0)
+  const itemCount = cart.reduce((n, item) => n + item.quantity, 0)
 
   // Desconto: até 5% do subtotal, só com pagamento em dinheiro, sem autorização do gerente
   const MAX_DISCOUNT_PERCENT = 5
@@ -197,22 +212,23 @@ function PDVSalesScreen() {
   )
 
   return (
-    <div className="h-[calc(100vh-4rem)] flex gap-4">
+    <div className="flex flex-col gap-4 pb-24 lg:h-[calc(100vh-4rem)] lg:flex-row lg:pb-0">
       {/* Left Side - Products */}
-      <div className="flex-1 flex flex-col">
+      <div className="flex min-w-0 flex-1 flex-col">
         {/* Header with Continuous Mode and Shortcuts */}
-        <div className="flex items-center justify-between mb-4">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <ContinuousSaleMode
             isActive={continuousMode}
             onToggle={() => setContinuousMode(!continuousMode)}
             salesCount={continuousSalesCount}
           />
           <button
+            type="button"
             onClick={() => setShowShortcutsHelp(true)}
-            className="flex items-center gap-2 px-3 py-2 text-sm text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
+            className="pressable hidden items-center gap-2 rounded-lg px-3 py-2 text-sm text-gray-600 hover:bg-gray-100 hover:text-gray-900 sm:flex"
             title="Atalhos de teclado (Shift + ?)"
           >
-            <Keyboard className="h-4 w-4" />
+            <Keyboard className="h-4 w-4" aria-hidden="true" />
             <span className="hidden md:inline">Atalhos</span>
           </button>
         </div>
@@ -232,20 +248,25 @@ function PDVSalesScreen() {
           />
         </div>
 
-        <div className="flex-1 overflow-y-auto">
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
+        <div className="lg:flex-1 lg:overflow-y-auto">
+          {productsError && (
+            <p role="alert" className="mb-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">{productsError}</p>
+          )}
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 sm:gap-3 lg:grid-cols-2 xl:grid-cols-3">
             {filteredProducts.map((product) => (
               <button
+                type="button"
                 key={product.id}
                 onClick={() => addToCart(product)}
-                className="bg-white border border-gray-200 rounded-xl p-4 hover:border-[#0EA572] hover:shadow-md transition-all text-left"
+                aria-label={`Adicionar ${product.name} ao carrinho`}
+                className="pressable flex flex-col rounded-xl border border-gray-200 bg-white p-3 text-left hover:border-brand-600 hover:shadow-md sm:p-4"
               >
-                <div className="w-full h-20 bg-[#D1FAE5] rounded-lg flex items-center justify-center mb-3">
-                  <ShoppingBag className="h-8 w-8 text-[#0EA572]" />
+                <div className="mb-2 flex h-12 w-full items-center justify-center rounded-lg bg-brand-100 sm:mb-3 sm:h-20">
+                  <ShoppingBag className="h-6 w-6 text-brand-600 sm:h-8 sm:w-8" aria-hidden="true" />
                 </div>
-                <h3 className="font-semibold text-gray-900 text-sm mb-1">{product.name}</h3>
-                <p className="text-xs text-gray-500 mb-2">{product.sku}</p>
-                <p className="text-lg font-bold text-[#0EA572]">
+                <h3 className="mb-1 line-clamp-2 text-sm font-semibold text-gray-900">{product.name}</h3>
+                <p className="mb-2 text-xs text-gray-500">{product.sku}</p>
+                <p className="mt-auto text-base font-bold text-brand-600 tabular sm:text-lg">
                   R$ {product.price.toFixed(2)}
                 </p>
               </button>
@@ -255,13 +276,13 @@ function PDVSalesScreen() {
       </div>
 
       {/* Right Side - Cart */}
-      <div className="w-96 flex flex-col bg-white border-l border-gray-200">
+      <section id="pdv-carrinho" aria-label="Carrinho" className="flex w-full shrink-0 scroll-mt-4 flex-col rounded-xl border border-gray-200 bg-white lg:w-96 lg:rounded-none lg:border-y-0 lg:border-r-0">
         <div className="p-4 border-b border-gray-200">
           <h2 className="text-lg font-bold text-gray-900">Carrinho</h2>
           <p className="text-sm text-gray-500">{cart.length} {cart.length === 1 ? 'item' : 'itens'}</p>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-4">
+        <div className="p-4 lg:flex-1 lg:overflow-y-auto">
           {cart.length === 0 ? (
             <div className="text-center py-12">
               <ShoppingBag className="h-12 w-12 text-gray-300 mx-auto mb-3" />
@@ -278,29 +299,35 @@ function PDVSalesScreen() {
                       <p className="text-xs text-gray-500">{item.sku}</p>
                     </div>
                     <button
+                      type="button"
                       onClick={() => removeFromCart(item.id)}
-                      className="text-red-500 hover:text-red-700 p-1"
+                      aria-label={`Remover ${item.name}`}
+                      className="pressable -m-1 inline-flex h-9 w-9 items-center justify-center rounded-lg text-red-600 hover:bg-red-50 hover:text-red-700"
                     >
-                      <Trash2 className="h-4 w-4" />
+                      <Trash2 className="h-4 w-4" aria-hidden="true" />
                     </button>
                   </div>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <button
+                        type="button"
                         onClick={() => updateQuantity(item.id, -1)}
-                        className="w-7 h-7 rounded-lg bg-white border border-gray-300 flex items-center justify-center hover:bg-gray-100"
+                        aria-label={`Diminuir quantidade de ${item.name}`}
+                        className="pressable flex h-9 w-9 items-center justify-center rounded-lg border border-gray-300 bg-white hover:bg-gray-100 lg:h-7 lg:w-7"
                       >
-                        <Minus className="h-3 w-3" />
+                        <Minus className="h-3 w-3" aria-hidden="true" />
                       </button>
-                      <span className="w-8 text-center font-medium">{item.quantity}</span>
+                      <span className="w-8 text-center font-medium tabular">{item.quantity}</span>
                       <button
+                        type="button"
                         onClick={() => updateQuantity(item.id, 1)}
-                        className="w-7 h-7 rounded-lg bg-white border border-gray-300 flex items-center justify-center hover:bg-gray-100"
+                        aria-label={`Aumentar quantidade de ${item.name}`}
+                        className="pressable flex h-9 w-9 items-center justify-center rounded-lg border border-gray-300 bg-white hover:bg-gray-100 lg:h-7 lg:w-7"
                       >
-                        <Plus className="h-3 w-3" />
+                        <Plus className="h-3 w-3" aria-hidden="true" />
                       </button>
                     </div>
-                    <p className="font-bold text-[#0EA572]">
+                    <p className="font-bold text-brand-600">
                       R$ {(item.price * item.quantity).toFixed(2)}
                     </p>
                   </div>
@@ -313,7 +340,7 @@ function PDVSalesScreen() {
         <div className="border-t border-gray-200 p-4 space-y-4">
           <div className="flex items-center justify-between">
             <span className="text-lg font-semibold text-gray-900">Total</span>
-            <span className="text-2xl font-bold text-[#0EA572]">
+            <span className="text-2xl font-bold text-brand-600">
               R$ {total.toFixed(2)}
             </span>
           </div>
@@ -336,6 +363,25 @@ function PDVSalesScreen() {
           <Button 
             size="lg" 
             className="w-full"
+            disabled={cart.length === 0 || !cashRegisterId}
+            onClick={() => setShowPaymentModal(true)}
+          >
+            Finalizar Venda
+          </Button>
+        </div>
+      </section>
+
+      {/* Celular/tablet: total e "Finalizar" sempre à mão, sem rolar até o carrinho */}
+      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-gray-200 bg-white/95 px-4 py-3 backdrop-blur lg:hidden">
+        <div className="flex items-center gap-3">
+          <a href="#pdv-carrinho" className="min-w-0 flex-1 rounded-lg">
+            <span className="block text-xs text-gray-500">
+              {itemCount} {itemCount === 1 ? 'unidade' : 'unidades'} · ver carrinho
+            </span>
+            <span className="block text-xl font-bold text-gray-900 tabular">R$ {total.toFixed(2)}</span>
+          </a>
+          <Button
+            size="lg"
             disabled={cart.length === 0 || !cashRegisterId}
             onClick={() => setShowPaymentModal(true)}
           >
@@ -488,7 +534,7 @@ function PDVSalesScreen() {
               
               <div className="flex justify-between pt-2 border-t">
                 <span className="font-semibold">Total Pago:</span>
-                <span className="font-semibold text-[#0EA572]">
+                <span className="font-semibold text-brand-600">
                   R$ {payments.reduce((sum, p) => sum + p.amount, 0).toFixed(2)}
                 </span>
               </div>
@@ -671,7 +717,7 @@ export function PDVPage() {
           ) : (
             <div className="space-y-3">
               <p className="text-sm text-amber-700">Abra o caixa antes de vender.</p>
-              <Link to="/app/caixas" className="text-sm font-medium text-[#0EA572] hover:underline">
+              <Link to="/app/caixas" className="text-sm font-medium text-brand-600 hover:underline">
                 Ir para Caixas
               </Link>
             </div>

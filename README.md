@@ -129,4 +129,4 @@ A identidade visual da Venddi está documentada em:
 
 ## 📄 Licença
 
-Proprietário — Mature Code
+Proprietário — Nature Code

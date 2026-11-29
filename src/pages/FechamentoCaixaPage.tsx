@@ -52,7 +52,7 @@ export function FechamentoCaixaPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-          <ClipboardList className="h-6 w-6 text-[#0EA572]" />
+          <ClipboardList className="h-6 w-6 text-brand-600" />
           Fechamento de Caixa
         </h1>
         <p className="text-sm text-gray-600 mt-1">

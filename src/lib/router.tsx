@@ -17,6 +17,10 @@ import { PlaceholderPage } from '@/pages/PlaceholderPage'
 import { SalesPage } from '@/pages/SalesPage'
 import { FuncionariosPage } from '@/pages/FuncionariosPage'
 import { SetPasswordPage } from '@/pages/SetPasswordPage'
+import { EsqueciSenhaPage } from '@/pages/EsqueciSenhaPage'
+import { RedefinirSenhaPage } from '@/pages/RedefinirSenhaPage'
+import { VendasPage } from '@/pages/VendasPage'
+import { FechamentoCaixaPage } from '@/pages/FechamentoCaixaPage'
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
   const { isAuthenticated } = useAuthStore()
@@ -62,6 +66,10 @@ export function AppRouter() {
         <Route path="/login" element={<PublicRoute><LoginPage /></PublicRoute>} />
         <Route path="/cadastro" element={<PublicRoute><SignUpPage /></PublicRoute>} />
         <Route path="/convite" element={<SetPasswordPage />} />
+        <Route path="/esqueci-senha" element={<PublicRoute><EsqueciSenhaPage /></PublicRoute>} />
+        {/* Link do e-mail de redefinição (fora do PublicRoute: o link cria uma sessão temporária) */}
+        <Route path="/redefinir-senha" element={<RedefinirSenhaPage />} />
+        <Route path="/reset-password" element={<RedefinirSenhaPage />} />
         
         {/* App Routes - PDV e Gestão */}
         <Route

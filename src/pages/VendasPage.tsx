@@ -92,7 +92,7 @@ export function VendasPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-          <Receipt className="h-6 w-6 text-[#0EA572]" />
+          <Receipt className="h-6 w-6 text-brand-600" />
           Vendas
         </h1>
         <p className="text-sm text-gray-600 mt-1">Histórico de vendas do período</p>

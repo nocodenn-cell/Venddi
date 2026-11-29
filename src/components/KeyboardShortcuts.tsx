@@ -140,7 +140,7 @@ function Button({
   return (
     <button
       onClick={onClick}
-      className={`px-4 py-2 bg-[#0EA572] text-white rounded-lg hover:bg-[#087A54] transition-colors ${className}`}
+      className={`px-4 py-2 bg-brand-600 text-white rounded-lg hover:bg-brand-700 transition-colors ${className}`}
     >
       {children}
     </button>

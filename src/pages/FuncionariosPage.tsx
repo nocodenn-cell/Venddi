@@ -145,7 +145,7 @@ export function FuncionariosPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-gray-900 flex items-center gap-2">
-          <Users className="h-6 w-6 text-[#0EA572]" />
+          <Users className="h-6 w-6 text-brand-600" />
           Central de Funcionários
         </h1>
         <p className="text-sm text-gray-600 mt-1">Equipe, comissões e vendas por período</p>
@@ -206,7 +206,7 @@ export function FuncionariosPage() {
         <Card>
           <CardContent className="pt-6">
             <p className="text-sm text-gray-600">Comissões a pagar</p>
-            <p className="text-2xl font-bold text-[#0EA572]">R$ {totals.commission.toFixed(2)}</p>
+            <p className="text-2xl font-bold text-brand-600">R$ {totals.commission.toFixed(2)}</p>
           </CardContent>
         </Card>
       </div>
