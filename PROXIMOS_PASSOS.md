@@ -2,6 +2,8 @@
 
 ## P0 — Quebrado/travado
 
+- Oversell na venda: duas vendas simultâneas deixaram saldo -1 (reproduzido). Guarda mínima em PR #18 (`CHECK stock_quantity >= 0`, migration 020); falta a correção completa da RPC (`FOR UPDATE`, mensagem "Estoque insuficiente", ordenação por `product_id`). Aplicar a guarda só após checar saldos negativos.
+- Deadlock venda × conclusão de inventário (reproduzido): o banco aborta uma das transações; a correção é a ordenação da RPC de venda (mesmo PR de cima).
 - Projeto Supabase Venddi (jcvblxyzceszzehehyjd) aparece PAUSADO no CLI (2026-11-14): reativar pelo dashboard e verificar venddipdv.com. Reconciliação do remoto depende disso (docs/AUDITORIA_REMOTA_HOMOLOGACAO.md).
 - Emissão fiscal: decisão do contador (modelo 65/55, venda a CNPJ) e Edge Function em homologação (docs/FISCAL_EDGE_PREPARATORIO.md).
 
@@ -13,6 +15,9 @@
 
 ## P1 — Falta para lançar (MVP)
 
+- Homologar a migration 019 (inventário físico) em projeto Supabase de homologação e executar o roteiro de `docs/INVENTARIO_FISICO.md` seção 5.
+- E2E automatizado de navegador (Playwright) para o inventário, com usuários de teste em homologação.
+- Paginação/busca no servidor para inventários com catálogo grande.
 - "Esqueci a senha": incluir `https://venddipdv.com/redefinir-senha` nas Redirect URLs do Supabase Auth; sem isso o e-mail de redefinição não volta para o app (depende também do SMTP).
 - Termos de Uso e Política de Privacidade estão publicados como versão preliminar: completar com CNPJ, endereço e e-mail do encarregado de dados (LGPD) e passar pela revisão jurídica.
 - Publicar a landing (projeto Vercel `landing-jinlong`) e o app juntos: as rotas `/mercadinhos/`, `/supermercados/` e `/contato/` já estão no `vercel.json` do app, apontando para a landing.
@@ -29,6 +34,8 @@
 
 ## P2 — Melhoria
 
+- Histórico de inventários com autor e ajustes detalhados na própria tela.
+- Deadlock possível entre conclusão de inventário e venda (ordem de travamento diferente); avaliar ordenação consistente na venda.
 - Formulário: a tabela não tem campo para diferenciar "teste grátis" de "demonstração" (a coluna `origem` não aceita escrita pública); hoje os dois chegam iguais.
 - Diferenças entre os planos de `/precos` (limites de produtos, PDVs, suporte) são decisão comercial ainda não refletida no sistema; nada no código aplica esses limites.
 - PDV: os botões Dinheiro, Cartão e PIX do carrinho não fazem nada; a forma de pagamento é escolhida só na janela "Finalizar Venda".
@@ -54,5 +61,7 @@
 - 2026-11-28 — Demonstração pública `/demonstracao` (Sprint 1): telas reais com dados fictícios em memória, reinício, faixa de aviso, CSP e verificação de isolamento no build; grade do PDV lendo o catálogo real; WhatsApp oficial na landing.
 - 2026-11-28 — Redesign visual: tokens de marca com contraste AA, fonte Plus Jakarta Sans, layout do app responsivo (gaveta no celular), login/cadastro/convite novos e landing comercial com módulos reais e animações GSAP com reduced-motion.
 - 2026-11-05 — Merge com `main` resolvido (`cancel_sale_with_reversal` com 2 argumentos) e migrations 022–028 aplicadas no Supabase.
+- 2026-11-03 — Inventário físico: migration 019 (contagem, conclusão idempotente, ajuste auditável, RLS), tela Estoque e testes unit/banco/concorrência (#16)
+- 2026-10-29 — Merge de `main` resolvido nos PRs #6, #7 e #8 (landing antiga removida no SPA).
 - 2026-10-21 — Migration 021 aplicada no Supabase e Edge Function `invite-employee` publicada (versão 4).
 - 2026-10-21 — Sprint do caixa: fechamento por caixa/período e cancelamento de venda com auditoria (PR #8).
