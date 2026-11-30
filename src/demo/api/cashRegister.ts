@@ -75,17 +75,30 @@ export const openCashRegister: typeof Real.openCashRegister = async (params) => 
 
 export const closeCashRegister: typeof Real.closeCashRegister = async ({ cashRegisterId, finalAmount, notes }) => {
   await latency(300)
-  return { ...recordClose(cashRegisterId, finalAmount, notes) }
+  recordClose(cashRegisterId, finalAmount, notes)
+  const report = closingReport(cashRegisterId)!
+  return {
+    cashRegisterId,
+    expectedBalance: report.expectedCash,
+    finalAmount,
+    difference: report.difference ?? round2(finalAmount - report.expectedCash),
+    replay: false,
+  }
 }
 
-export const registerWithdrawal: typeof Real.registerWithdrawal = async (params) => {
+// A API real não recebe operatorId: o operador é o dono da caixa (o demo só repete essa regra).
+export const registerWithdrawal: typeof Real.registerWithdrawal = async ({ cashRegisterId, amount, description }) => {
   await latency()
-  return { ...recordMovement('withdrawal', params) }
+  const owner = db().cashRegisters.find((x) => x.id === cashRegisterId)?.operatorId ?? ''
+  const m = recordMovement('withdrawal', { cashRegisterId, operatorId: owner, amount, description })
+  return { movementId: m.id, balanceAfter: closingReport(cashRegisterId)!.expectedCash, replay: false }
 }
 
-export const registerDeposit: typeof Real.registerDeposit = async (params) => {
+export const registerDeposit: typeof Real.registerDeposit = async ({ cashRegisterId, amount, description }) => {
   await latency()
-  return { ...recordMovement('deposit', params) }
+  const owner = db().cashRegisters.find((x) => x.id === cashRegisterId)?.operatorId ?? ''
+  const m = recordMovement('deposit', { cashRegisterId, operatorId: owner, amount, description })
+  return { movementId: m.id, balanceAfter: closingReport(cashRegisterId)!.expectedCash, replay: false }
 }
 
 export const getCashRegister: typeof Real.getCashRegister = async (id) => {
@@ -100,6 +113,17 @@ export const getCashMovements: typeof Real.getCashMovements = async (cashRegiste
     .cashMovements.filter((m) => m.cashRegisterId === cashRegisterId)
     .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
     .map((m) => ({ ...m }))
+}
+
+// Mesma regra da API real: soma os pagamentos por forma, sem vendas canceladas.
+export const getSalePaymentTotals: typeof Real.getSalePaymentTotals = async (cashRegisterId) => {
+  await latency(200)
+  const totals = new Map<string, number>()
+  for (const sale of db().sales) {
+    if (sale.cashRegisterId !== cashRegisterId || sale.status === 'cancelled') continue
+    for (const p of sale.payments) totals.set(p.method, (totals.get(p.method) ?? 0) + p.amount)
+  }
+  return [...totals].map(([method, total]) => ({ method, total: round2(total) }))
 }
 
 export const getOpenCashRegister: typeof Real.getOpenCashRegister = async (operatorId) => {

@@ -4,6 +4,9 @@
 
 - Oversell na venda: duas vendas simultâneas deixaram saldo -1 (reproduzido). Guarda mínima em PR #18 (`CHECK stock_quantity >= 0`, migration 020); falta a correção completa da RPC (`FOR UPDATE`, mensagem "Estoque insuficiente", ordenação por `product_id`). Aplicar a guarda só após checar saldos negativos.
 - Deadlock venda × conclusão de inventário (reproduzido): o banco aborta uma das transações; a correção é a ordenação da RPC de venda (mesmo PR de cima).
+- Projeto Supabase Venddi (jcvblxyzceszzehehyjd) aparece PAUSADO no CLI (2026-11-14): reativar pelo dashboard e verificar venddipdv.com. Reconciliação do remoto depende disso (docs/AUDITORIA_REMOTA_HOMOLOGACAO.md).
+- Emissão fiscal: decisão do contador (modelo 65/55, venda a CNPJ) e Edge Function em homologação (docs/FISCAL_EDGE_PREPARATORIO.md).
+
 - Aplicar a migration 021 no Supabase: já feito em 2026-10-21 (ver Feito). Confirmar com `npx supabase migration list`.
 - Validar em uso real o convite de funcionário (convidar, abrir o link, definir senha, entrar) — depende de SMTP configurado e do link `/convite` no domínio de produção.
 - Confirmar `APP_URL` = `https://venddipdv.com` e as Redirect URLs no painel do Supabase.
