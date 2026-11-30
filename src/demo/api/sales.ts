@@ -204,7 +204,7 @@ export function recordCancellation(saleId: string, reason: string, at: Date = ne
   return sale
 }
 
-export const cancelSale: typeof Real.cancelSale = async (saleId, reason) => {
+export const cancelSale: typeof Real.cancelSale = async (saleId, reason, _operatorId) => {
   await latency(400)
   return { ...recordCancellation(saleId, reason) }
 }

@@ -144,7 +144,7 @@ describe('Demonstração — fluxo de venda simulada', () => {
     const sale = await demoSales.createSale(saleParams([item(product.id, 1, product.sellPrice)], [pay('cash', product.sellPrice)], 0, regId))
     const stock = db().products.find((p) => p.id === product.id)!.stockQuantity
 
-    const cancelled = await demoSales.cancelSale(sale.id, 'Cliente desistiu')
+    const cancelled = await demoSales.cancelSale(sale.id, 'Cliente desistiu', DEMO_USER.id)
     expect(cancelled.status).toBe('cancelled')
     expect(cancelled.cancellationReason).toBe('Cliente desistiu')
     expect(db().products.find((p) => p.id === product.id)!.stockQuantity).toBe(stock + 1)
@@ -152,20 +152,20 @@ describe('Demonstração — fluxo de venda simulada', () => {
     // Como no banco: o pagamento em dinheiro e o movimento de venda continuam; o estorno entra à parte.
     expect(demoCash.closingReport(regId)!.cashConsistent).toBe(true)
     expect(demoCash.closingReport(regId)!.refunds).toBeGreaterThan(0)
-    await expect(demoSales.cancelSale(sale.id, 'de novo')).rejects.toThrow('Erro ao cancelar venda')
+    await expect(demoSales.cancelSale(sale.id, 'de novo', DEMO_USER.id)).rejects.toThrow('Erro ao cancelar venda')
   })
 
   it('caixa: sangria, suprimento e fechamento com diferença', async () => {
     const regId = await openRegisterId()
     const expected = demoCash.closingReport(regId)!.expectedCash
-    await demoCash.registerWithdrawal({ cashRegisterId: regId, operatorId: DEMO_USER.id, amount: 20, description: 'Teste' })
-    await demoCash.registerDeposit({ cashRegisterId: regId, operatorId: DEMO_USER.id, amount: 5, description: 'Teste' })
-    await demoCash.closeCashRegister({ cashRegisterId: regId, finalAmount: expected - 15 - 1 })
+    await demoCash.registerWithdrawal({ cashRegisterId: regId, amount: 20, description: 'Teste', idempotencyKey: 'demo-san-1' })
+    await demoCash.registerDeposit({ cashRegisterId: regId, amount: 5, description: 'Teste', idempotencyKey: 'demo-sup-1' })
+    await demoCash.closeCashRegister({ cashRegisterId: regId, finalAmount: expected - 15 - 1, idempotencyKey: 'demo-fech-1' })
     const report = demoCash.closingReport(regId)!
     expect(report.status).toBe('closed')
     expect(report.expectedCash).toBeCloseTo(expected - 15, 2)
     expect(report.difference).toBeCloseTo(-1, 2)
-    await expect(demoCash.registerWithdrawal({ cashRegisterId: regId, operatorId: DEMO_USER.id, amount: 1, description: 'x' })).rejects.toThrow()
+    await expect(demoCash.registerWithdrawal({ cashRegisterId: regId, amount: 1, description: 'x', idempotencyKey: 'demo-san-2' })).rejects.toThrow()
   })
 
   it('entrada de estoque exige quantidade inteira positiva', async () => {
